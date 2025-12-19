@@ -1,10 +1,10 @@
-// src/book-category/entities/book-category.entity.ts
+﻿// src/book-category/entities/book-category.entity.ts
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class BookCategory {
- @ PrimaryGeneratedColumn()
-  id: number;
+    @PrimaryGeneratedColumn('uuid') 
+    id: string; 
 
   @Column()
   name: string;
