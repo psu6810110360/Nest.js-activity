@@ -8,6 +8,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from '../auth/roles.guard';
 import { Roles } from '../auth/roles.decorator';
 import { UserRole } from '../users/entities/user.entity';
+import { CurrentUser } from '../auth/current-user.decorator';
 
 @Controller('book')
 export class BookController {
@@ -39,10 +40,9 @@ export class BookController {
     remove(@Param('id') id: string) {
         return this.bookService.remove(id);
     }
-    @UseGuards(AuthGuard('jwt'), RolesGuard)
-    @Roles(UserRole.ADMIN)   
+    @UseGuards(AuthGuard('jwt')) 
     @Patch(':id/like')
-    async likeBook(@Param('id') id: string) {
-        return this.bookService.incrementLikes(id);
+    async toggleLike(@Param('id') id: string, @CurrentUser() user: any) {
+        return this.bookService.toggleLike(id, user.userId);
     }
 }
